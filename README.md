@@ -1,4 +1,4 @@
-# fully made with ai
+# fully made using ai tools
 
 I directed the project. AI wrote the code, the tests, and this README. The documentation you read in the app comes from Unity.
 
