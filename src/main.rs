@@ -4,6 +4,9 @@ mod chrome;
 mod importer;
 mod library;
 mod media;
+#[cfg(feature = "record-demo")]
+#[path = "../tools/record_demo.rs"]
+mod record_demo;
 mod style;
 #[cfg(test)]
 mod tests;
@@ -554,6 +557,10 @@ impl eframe::App for Shell {
     }
 }
 fn main() -> Result<(), Box<dyn std::error::Error>> {
+    #[cfg(feature = "record-demo")]
+    if let Some(out) = std::env::var_os("UNITY_READER_DEMO") {
+        return record_demo::run(out.into());
+    }
     let folder = std::env::current_exe()?.parent().unwrap().to_path_buf();
     let capture = std::env::var_os("UNITY_READER_PREVIEW").map(PathBuf::from);
     let config = std::env::var_os("LOCALAPPDATA")

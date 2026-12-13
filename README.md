@@ -4,7 +4,9 @@ Search the Unity Manual and Scripting API offline on Windows without reopening y
 
 **[Download for Windows x64 (ZIP)](https://github.com/Jisakai/UnityManual/releases/latest/download/Unity-Manual-Windows-x64.zip)** · [Release notes](https://github.com/Jisakai/UnityManual/releases/latest) · [Memory usage](#memory-usage) · [Report an issue](https://github.com/Jisakai/UnityManual/issues)
 
-![A search for Rigidbody in Unity 6.3 shows the API class alongside the Rigidbody physics and Rigidbody 2D manual pages.](docs/search.png)
+![The full Unity 6.5 reader window: Ctrl+K focuses search, typing Rigidbody finds the class, and Enter opens its API page. The page scrolls to Properties.](assets/demo.gif)
+
+[Watch the MP4](assets/demo.mp4) · [Search results](docs/search.png) · [API article](docs/article.png)
 
 ## Quick start
 
@@ -66,23 +68,14 @@ The reader and importer use the One Dark theme. For background blur, enable **Se
 
 ## Memory usage
 
-The reader used **47–62 MiB of private RAM** across five launches on one Windows 11 PC. In a separate comparison with just the Unity 6.5 article *Event function execution order* open, the reader used **59 MiB** and Edge used **178 MiB**.
+The reader used **47–62 MiB of private RAM** across five launches on one Windows 11 PC. Including shared memory, the total working set was **107–128 MiB**. These are measurements, not limits.
 
-Opening a browser for one lookup can also bring back your previous tabs. The chart shows **total private RAM for each session**, not the cost of adding a tab to a browser that's already running.
-
-![Private RAM in MiB: reader 59 and Edge 178 with the article alone. With 3 or 15 other documentation tabs restored, Edge used 263 or 331; Firefox used 518 with 15. Edge used 325 with 15 mixed tabs restored and 832 with those tabs opened together.](docs/ram.png)
+![Private RAM by view: Manual home 62.2 MiB, Rigidbody component 47.2 MiB, Rigidbody search 60.8 MiB, lighting noise guide 54.1 MiB, and event execution order 60.2 MiB.](docs/ram.png)
 
 <details>
-<summary><strong>Test conditions and raw measurements</strong></summary>
+<summary><strong>How memory was measured</strong></summary>
 
-The chart compares [reader v0.1.0](https://github.com/Jisakai/UnityManual/releases/tag/v0.1.0), Edge 159, and Firefox 162. Each opened the same local article, either from the reader's index or from Unity's original HTML. The browsers used separate test profiles.
-
-- **Documentation tabs:** Local Unity, Git, and Rust pages. The browser restored the saved tabs and opened the Unity article in a new tab.
-- **Mixed tabs:** Five local documentation pages and ten websites, including YouTube and Instagram. The browser was signed out. Restoring a session can leave background tabs unloaded, so the last test opened all 15 addresses alongside the article at launch. This was not a video playback test.
-
-Each bar is the median of 11 samples from one launch. Each sample sums private resident memory (USS) across the app and its child processes, excluding shared memory. Sampling began after 8 seconds, or 24 seconds for the last row to allow more time for the sites to load. [View the samples in bytes (CSV)](docs/ram-samples.csv).
-
-The [reader-only test](tools/ram.py) measured the home page, search results, and three articles in separate launches. Including shared memory, the total working set ranged from 107 to 128 MiB. These are measurements, not memory limits.
+The [test script](tools/ram.py) launched [reader v0.1.0](https://github.com/Jisakai/UnityManual/releases/tag/v0.1.0) separately for each view of the Unity 6.5 library. It waited two seconds after the window appeared, then took ten samples at 160 ms intervals. Each bar shows the median private working set. The [CSV](docs/ram-samples.csv) also lists the total working set from the last sample of each run.
 
 </details>
 
@@ -137,6 +130,14 @@ python tools/preview.py 'dist/Unity Manual.exe' previews
 python tools/ram.py 'dist/Unity Manual.exe' benchmarks/local.json \
   Manual/UnityManual Manual/class-Rigidbody --search=Rigidbody \
   Manual/troubleshooting-direct-indirect-noise Manual/execution-order
+```
+
+To rebuild the demo, use a 100% display scale and put `ffmpeg` and `ffprobe` on `PATH`. The recorder uses the native preview for stills and an opt-in `record-demo` build for keyboard input and scrolling. It captures only the reader, then adds a moving background behind its transparent panes. The background is part of the video, not a reader setting.
+
+```sh
+python -m pip install numpy scipy Pillow
+python tools/record_demo.py
+python tools/test_demo.py
 ```
 
 </details>
