@@ -1,3 +1,9 @@
+# fully made with ai
+
+I directed the project. AI wrote the code, the tests, and this README. The documentation you read in the app comes from Unity.
+
+---
+
 # Offline reader for the Unity Manual
 
 Search the English User Manual and Scripting API in one native Windows app. Keep several Unity versions side by side and switch without restarting. The reader and importer share the same One Dark theme. You don't need the Unity Editor, a browser, or Python to use the download.
