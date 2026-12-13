@@ -1,0 +1,12 @@
+/target
+/dist
+/previews
+/benchmarks
+/*.zip
+*.db
+*.building
+*.compact
+.import-*
+manual-setup-*/
+__pycache__/
+/tools/repairs/
