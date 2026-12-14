@@ -129,6 +129,11 @@ class ImportTests(unittest.TestCase):
 
     def test_version_specific_installer(self):
         import import_manual as setup
+        self.assertIn('6.7', setup.VERSIONS)
+        self.assertEqual(setup.filename('6.7'), 'Manual-6.7.db')
+        self.assertEqual(setup.url('6.7'),
+                         'https://cloudmedia-docs.unity3d.com/docscloudstorage/en/6000.7/UnityDocumentation.zip')
+        self.assertRegex(setup.SNAPSHOTS['6.7'], r'^[0-9a-f]{64}$')
         self.assertEqual(setup.filename('6.0'), 'Manual-6.0.db')
         self.assertIn('/en/6000.3/', setup.url('6.3'))
         with self.assertRaises(ValueError): setup.filename('../6.5')

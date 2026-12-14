@@ -76,6 +76,7 @@ def importer_notices():
 def build(*, personal=False):
     out = PERSONAL if personal else PUBLIC
     files = {'Unity Manual.exe': READER, 'README.md': ROOT / 'README.md',
+             'LICENSE': ROOT / 'LICENSE',
              'Fastframe-LICENSE.txt': ROOT / 'licenses/Fastframe-LICENSE.txt',
              'Inter-LICENSE.txt': ROOT / 'licenses/Inter-LICENSE.txt'}
     files['Import Manual.exe'] = IMPORTER

@@ -16,9 +16,11 @@ import pack
 
 ARCHIVE = 'UnityDocumentation.zip'
 PACK = 'Manual-6.5.db'
-VERSIONS = {'6.6': '6000.6', '6.5': '6000.5', '6.3': '6000.3', '6.0': '6000.0', '2022.3': '2022.3'}
+VERSIONS = {'6.7': '6000.7', '6.6': '6000.6', '6.5': '6000.5', '6.3': '6000.3',
+            '6.0': '6000.0', '2022.3': '2022.3'}
 # Exact snapshots work offline. Unity republishes some series at the same URL.
 SNAPSHOTS = {
+    '6.7': 'aa1baed5abcd636faa76698fb3b5cf7a9210c6ccceb5959759b5d1d46157eb0e',
     '6.6': 'a4d61f8d8f259ebc0012c54316bde6bd12629a2226038f9115c8996c3e9cdfcf',
     '2022.3': '133382723c37bc5e821a9d5d7b6daf264ad7a5b168fb149518df1e18025f6079',
     '6.5': '7e62029507750b7b3fb266ee7d790274281b01304a0df01ee3d7fee8cbd748a1',

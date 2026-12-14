@@ -25,6 +25,12 @@ impl Edition {
 }
 pub const EDITIONS: &[Edition] = &[
     Edition {
+        name: "6.7",
+        series: "6000.7",
+        mb: 596,
+        id: 67,
+    },
+    Edition {
         name: "6.6",
         series: "6000.6",
         mb: 540,

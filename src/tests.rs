@@ -101,13 +101,9 @@ fn picker_clicks_switch_real_libraries_and_return_to_reader() {
         }
         draw(shell, vec![]);
     };
-    for (name, y) in [
-        ("6.3", 206.),
-        ("2022.3", 280.),
-        ("6.0", 243.),
-        ("6.6", 132.),
-        ("6.5", 169.),
-    ] {
+    for name in ["6.7", "6.3", "2022.3", "6.0", "6.6", "6.5"] {
+        let row = EDITIONS.iter().position(|v| v.name == name).unwrap();
+        let y = 132. + 37. * row as f32;
         click(&mut shell, pos2(105., y));
         assert_eq!(shell.manager.as_ref().unwrap().selected.name, name);
         click(&mut shell, pos2(309., 232.));
@@ -116,6 +112,14 @@ fn picker_clicks_switch_real_libraries_and_return_to_reader() {
         click(&mut shell, pos2(36., 31.));
         assert_eq!(shell.manager.as_ref().unwrap().selected.name, name);
     }
+}
+
+#[test]
+fn unity_67_has_its_own_library_and_preferences() {
+    let edition = importer::edition("6.7").expect("Unity 6.7 in the version picker");
+    assert_eq!(edition.series, "6000.7");
+    assert_eq!(edition.filename(), "Manual-6.7.db");
+    assert_eq!(edition.config(), "reader-67.json");
 }
 
 #[test]
@@ -195,8 +199,7 @@ fn version_control_remains_visible_after_a_compact_import() {
 fn importer_matches_reader_and_switches_offline() {
     let ctx = Context::default();
     style::setup(&ctx);
-    let folder = PathBuf::from("dist");
-    let mut manager = importer::Manager::new(folder.clone(), EDITIONS[0]);
+    let mut manager = importer::Manager::new(PathBuf::from("dist"), EDITIONS[0]);
     assert!(manager.installed.contains(&65));
     let raw = RawInput {
         screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(890., 570.))),
@@ -230,8 +233,25 @@ fn importer_matches_reader_and_switches_offline() {
         v.config(),
         EDITIONS.iter().find(|v| v.name == "6.5").unwrap().config()
     );
+}
+
+#[test]
+fn prefers_the_last_installed_edition_then_the_newest_available() {
+    // Discovery checks filenames. Keep the fixture independent of the user's library.
+    let folder = std::env::temp_dir().join(format!("manual-picker-{}", std::process::id()));
+    std::fs::create_dir(&folder).unwrap();
+    let older = folder.join("Manual-6.5.db");
+    let newer = folder.join("Manual-6.7.db");
+    std::fs::File::create_new(&older).unwrap();
     assert_eq!(importer::preferred(&folder, Some("6.3")).name, "6.5");
     assert_eq!(importer::preferred(&folder, Some("../../6.3")).name, "6.5");
+    std::fs::File::create_new(&newer).unwrap();
+    assert_eq!(importer::preferred(&folder, None).name, "6.7");
+    assert_eq!(importer::preferred(&folder, Some("6.3")).name, "6.7");
+    assert_eq!(importer::preferred(&folder, Some("6.5")).name, "6.5");
+    std::fs::remove_file(newer).unwrap();
+    std::fs::remove_file(older).unwrap();
+    std::fs::remove_dir(folder).unwrap();
 }
 #[test]
 fn a_second_edition_uses_a_separate_pack() {

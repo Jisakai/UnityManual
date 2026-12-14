@@ -22,6 +22,7 @@ The manual opens when indexing and verification finish. You can now read and sea
 
 | Unity | English ZIP | Searchable pages | Images |
 | --- | ---: | ---: | ---: |
+| 6.7 | 596 MB | 54,964 | 2,614 |
 | 6.6 | 540 MB | 50,366 | 2,547 |
 | 6.5 | 507 MB | 45,582 | 2,551 |
 | 6.3 | 474 MB | 38,974 | 2,531 |
@@ -92,7 +93,7 @@ The reader uses Rust, Fastframe, and SQLite. The Python importer builds a search
 
 The repository pins Fastframe to v0.19.0 and selects the stable `x86_64-pc-windows-gnullvm` Rust toolchain. Put LLVM-MinGW UCRT (including `windres`) on `PATH`. Activate a clean Python 3.11+ virtual environment with SQLite FTS5 support.
 
-Run these commands in Git Bash from the repository root with the supported English Unity 6.5 `UnityDocumentation.zip` in place. To test version switching, set `UNITY_TEST_LIBRARY` to a folder containing all five databases before running `cargo test`.
+Run these commands in Git Bash from the repository root with the supported English Unity 6.5 `UnityDocumentation.zip` in place. To test version switching, set `UNITY_TEST_LIBRARY` to a folder containing a database for each supported version before running `cargo test`.
 
 ```sh
 python -m pip install lxml==6.2.1 resvg-py==0.5.0 Pillow==13.0.0 pyinstaller==6.22.3
@@ -115,7 +116,7 @@ python -m PyInstaller -y --onefile --windowed --noupx \
 python tools/release.py
 ```
 
-The public ZIP in `target/releases` contains the reader, importer, README, and notices. To test both package formats, also build the personal backup. **Do not publish the personal backup:** it includes the Unity documentation database.
+The public ZIP in `target/releases` contains the reader, importer, README, [license](LICENSE), and notices. To test both package formats, also build the personal backup. **Do not publish the personal backup:** it includes the Unity documentation database.
 
 ```sh
 python tools/package.py

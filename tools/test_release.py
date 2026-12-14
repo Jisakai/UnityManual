@@ -21,6 +21,7 @@ def checksum(stream):
 class ReleaseTests(unittest.TestCase):
     def check_archive(self, path, files, extra_notices):
         files = {'Unity Manual.exe': READER, 'README.md': ROOT / 'README.md',
+                 'LICENSE': ROOT / 'LICENSE',
                  'Fastframe-LICENSE.txt': ROOT / 'licenses/Fastframe-LICENSE.txt',
                  'Inter-LICENSE.txt': ROOT / 'licenses/Inter-LICENSE.txt', **files}
         names = [*files, 'Reader-Notices.txt', *extra_notices]
